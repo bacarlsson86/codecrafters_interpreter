@@ -1,5 +1,28 @@
 import sys
 
+# TokenType = {
+#     ## Single character tokens
+#     LEFT_PAREN, RIGHT_PAREN, LEFT_BRACE, RIGHT_BRACE,
+#     COMMA, DOT, MINUS, PLUS, SEMICOLON, SLASH, STAR,
+
+#     ## One or two character tokens.
+#     BANG, BANG_EQUAL,
+#     EQUAL, EQUAL_EQUAL,
+#     GREATER, GREATER_EQUAL,
+#     LESS, LESS_EQUAL,
+
+#     ## Literals.
+#     IDENTIFIER, STRING, NUMBER,
+
+#     ## Keywords.
+#     AND, CLASS, ELSE, FALSE, FUN, FOR, IF, NIL, OR,
+#     PRINT, RETURN, SUPER, THIS, TRUE, VAR, WHILE,
+
+#     EOF
+# }
+
+def scanner(file):
+
 
 def main():
     if len(sys.argv) < 3:
@@ -15,7 +38,8 @@ def main():
 
     with open(filename) as file:
         file_contents = file.read()
-
+        
+    print(f"Here are the file contents {file_contents}")
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
 
