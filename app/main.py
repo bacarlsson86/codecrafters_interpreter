@@ -1,5 +1,49 @@
 import sys
 
+TokenDict = {
+#     ## Single character tokens
+    '(': 'LEFT_PAREN', ')' : 'RIGHT_PAREN', '[': 'LEFT_BRACE', ']' : 'RIGHT_BRACE',
+    ',': 'COMMA', '.': 'DOT', '-': 'MINUS', '+': 'PLUS', ';': 'SEMICOLON', '/': 'SLASH', '*': 'STAR'
+
+#     ## One or two character tokens.
+#     BANG, BANG_EQUAL,
+#     EQUAL, EQUAL_EQUAL,
+#     GREATER, GREATER_EQUAL,
+#     LESS, LESS_EQUAL,
+
+#     ## Literals.
+#     IDENTIFIER, STRING, NUMBER,
+
+#     ## Keywords.
+#     AND, CLASS, ELSE, FALSE, FUN, FOR, IF, NIL, OR,
+#     PRINT, RETURN, SUPER, THIS, TRUE, VAR, WHILE,
+
+#     EOF
+}
+
+def error(line: int, message: str) -> None:
+    report(line, "", message)
+
+def report(line: int, where: str, message: str) -> None:
+    print(f"[line {line} + ] Error {where} : {message}")
+    hadError = True
+
+# def runFile(path: str) -> None:
+#     run(str(path))
+#     if hadError:
+#         sys.exit()
+
+def runPrompt():
+    while True:
+        line = input("> ")
+        if (line == None): break
+        run(line)
+
+def run(source: str) -> None:
+    tokens = Scanner.scan(source)
+
+    for token in tokens:
+        print(token)
 
 def main():
     if len(sys.argv) < 3:
@@ -15,11 +59,12 @@ def main():
 
     with open(filename) as file:
         file_contents = file.read()
+        
+    print(f"Here are the file contents {file_contents}")
 
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
-    print("Logs from your program will appear here!", file=sys.stderr)
+    for char in file_contents:
+        print(char)
 
-    # TODO: Uncomment the code below to pass the first stage
     if file_contents:
         raise NotImplementedError("Scanner not implemented")
     else:
